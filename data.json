@@ -1,0 +1,187 @@
+{
+  "products": [
+    {
+      "id": "P001",
+      "name": "Basmati Rice 1kg",
+      "price": 120,
+      "stock": 19,
+      "category": "Grocery",
+      "emoji": "🌾",
+      "sold": 26
+    },
+    {
+      "id": "P002",
+      "name": "Tata Tea 250g",
+      "price": 95,
+      "stock": 30,
+      "category": "Beverages",
+      "emoji": "🍵",
+      "sold": 0
+    },
+    {
+      "id": "P003",
+      "name": "Amul Butter 500g",
+      "price": 280,
+      "stock": 12,
+      "category": "Dairy",
+      "emoji": "🧈",
+      "sold": 0
+    },
+    {
+      "id": "P004",
+      "name": "Lay's Chips",
+      "price": 30,
+      "stock": 60,
+      "category": "Snacks",
+      "emoji": "🍟",
+      "sold": 0
+    },
+    {
+      "id": "P005",
+      "name": "Colgate Paste",
+      "price": 85,
+      "stock": 25,
+      "category": "Personal Care",
+      "emoji": "🦷",
+      "sold": 0
+    },
+    {
+      "id": "P006",
+      "name": "Maggi Noodles",
+      "price": 14,
+      "stock": 80,
+      "category": "Snacks",
+      "emoji": "🍜",
+      "sold": 0
+    },
+    {
+      "id": "P007",
+      "name": "Sunflower Oil 1L",
+      "price": 160,
+      "stock": 3,
+      "category": "Grocery",
+      "emoji": "🫙",
+      "sold": 0
+    },
+    {
+      "id": "P008",
+      "name": "Horlicks 500g",
+      "price": 320,
+      "stock": 8,
+      "category": "Beverages",
+      "emoji": "🥛",
+      "sold": 0
+    },
+    {
+      "id": "P009",
+      "name": "Aashirvaad Atta 5kg",
+      "price": 250,
+      "stock": 20,
+      "category": "Grocery",
+      "emoji": "🌽",
+      "sold": 0
+    },
+    {
+      "id": "P010",
+      "name": "Kissan Jam 500g",
+      "price": 110,
+      "stock": 18,
+      "category": "Snacks",
+      "emoji": "🍓",
+      "sold": 0
+    }
+  ],
+  "customers": [
+    {
+      "id": "C001",
+      "name": "Bayis Ismail",
+      "phone": "+919633128802",
+      "email": "bayisismail897@gmail.com",
+      "visits": 7,
+      "totalSpent": 3682,
+      "joinDate": "15/03/2026"
+    },
+    {
+      "id": "C002",
+      "name": "Mobile Test",
+      "phone": "8888888888",
+      "email": "mobile@test.com",
+      "visits": 1,
+      "totalSpent": 0,
+      "joinDate": "15/03/2026"
+    },
+    {
+      "id": "C003",
+      "name": "Bayis Ismail",
+      "phone": "+919633128",
+      "email": "bayisismail897@gmail.com",
+      "visits": 1,
+      "totalSpent": 0,
+      "joinDate": "15/03/2026"
+    }
+  ],
+  "sales": [
+    {
+      "id": "BILL-1001",
+      "customer": "Bayis Ismail",
+      "phone": "+919633128802",
+      "items": [
+        {
+          "id": "P001",
+          "name": "Basmati Rice 1kg",
+          "price": 120,
+          "qty": 10,
+          "emoji": "🌾"
+        }
+      ],
+      "subtotal": 1200,
+      "gst": 216,
+      "total": 1416,
+      "method": "Cash",
+      "time": "15/03/2026 12:59"
+    },
+    {
+      "id": "BILL-1002",
+      "customer": "Bayis Ismail",
+      "phone": "+919633128802",
+      "items": [
+        {
+          "id": "P001",
+          "name": "Basmati Rice 1kg",
+          "price": 120,
+          "qty": 10,
+          "emoji": "🌾"
+        }
+      ],
+      "subtotal": 1200,
+      "gst": 216,
+      "total": 1416,
+      "method": "UPI",
+      "time": "15/03/2026 14:27"
+    },
+    {
+      "id": "BILL-1003",
+      "customer": "Bayis Ismail",
+      "phone": "+919633128802",
+      "items": [
+        {
+          "id": "P001",
+          "name": "Basmati Rice 1kg",
+          "price": 120,
+          "qty": 6,
+          "emoji": "🌾"
+        }
+      ],
+      "subtotal": 720,
+      "gst": 130,
+      "total": 850,
+      "method": "UPI",
+      "time": "15/03/2026 14:46"
+    }
+  ],
+  "bill": 1004,
+  "settings": {
+    "upi_id": "bayisismail897@okole",
+    "shop_name": "ShopFlow"
+  }
+}

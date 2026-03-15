@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: shopflow
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: SHOPFLOW_USE_SSL
+        value: "0"
+      - key: SHOPFLOW_OPEN_BROWSER
+        value: "0"

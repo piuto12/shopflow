@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ShopFlow — Scan to Register</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:#07090f;
+    color:#eef2ff;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:32px 20px;
+  }
+  .logo{
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:-0.5px;
+    margin-bottom:6px;
+  }
+  .logo span{color:#00d4ff;}
+  .tagline{font-size:14px;color:#7889aa;margin-bottom:36px;}
+
+  .qr-card{
+    background:#fff;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 0 60px rgba(0,212,255,0.25);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+  }
+  #qr-box{
+    width:260px;
+    min-height:260px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  #qr-box img,
+  #qr-box canvas{
+    display:block;
+    max-width:100%;
+    height:auto;
+  }
+  .qr-label{
+    font-size:13px;
+    font-weight:700;
+    color:#07090f;
+    text-align:center;
+    letter-spacing:0.3px;
+  }
+
+  .url-box{
+    margin-top:24px;
+    background:rgba(0,212,255,0.07);
+    border:1px solid rgba(0,212,255,0.2);
+    border-radius:10px;
+    padding:11px 20px;
+    font-size:13px;
+    color:#00d4ff;
+    word-break:break-all;
+    text-align:center;
+    max-width:380px;
+  }
+  .hint{
+    margin-top:14px;
+    font-size:12px;
+    color:#7889aa;
+    text-align:center;
+    max-width:360px;
+    line-height:1.6;
+  }
+  .btns{
+    display:flex;
+    gap:10px;
+    margin-top:28px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .btns-top{margin-top:14px;}
+  button{
+    padding:11px 24px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    border:none;
+    transition:all .2s;
+  }
+  .btn-print{
+    background:rgba(0,212,255,0.1);
+    border:1px solid rgba(0,212,255,0.25);
+    color:#00d4ff;
+  }
+  .btn-print:hover{background:rgba(0,212,255,0.2);}
+  .btn-dl{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.13);
+    color:#eef2ff;
+  }
+  .btn-dl:hover{background:rgba(255,255,255,0.12);}
+
+  @media print{
+    body{background:#fff;color:#000;}
+    .btns{display:none;}
+    .url-box{color:#0066aa;border-color:#0066aa;background:#eef6ff;}
+    .hint{color:#555;}
+    .logo span{color:#0066aa;}
+    .tagline{color:#555;}
+  }
+</style>
+</head>
+<body>
+
+<div class="logo">Shop<span>Flow</span></div>
+<div class="tagline">Smart Retail System</div>
+
+<div class="qr-card">
+  <div id="qr-box"></div>
+  <div class="qr-label">📱 Scan to Register / Sign In</div>
+</div>
+
+<div class="url-box" id="url-display"></div>
+<div class="btns btns-top">
+  <button class="btn-print" id="open-link" type="button">Open Registration Link</button>
+</div>
+<div class="hint">Point your phone camera at the QR code above.<br/>It will open the ShopFlow customer app directly on your phone.</div>
+
+<div class="btns">
+  <button class="btn-print" onclick="window.print()">🖨️ Print QR</button>
+  <button class="btn-dl"    onclick="downloadQR()">⬇ Download PNG</button>
+</div>
+
+<script>
+  var box = document.getElementById('qr-box');
+  var currentUrl = '';
+
+  function renderQrImage(url) {
+    currentUrl = url;
+    document.getElementById('url-display').textContent = url;
+    document.getElementById('open-link').onclick = function() {
+      window.open(url, '_blank');
+    };
+
+    var remoteQr = new Image();
+    remoteQr.alt = 'ShopFlow registration QR code';
+    remoteQr.width = 260;
+    remoteQr.height = 260;
+    remoteQr.referrerPolicy = 'no-referrer';
+    remoteQr.onload = function() {
+      box.innerHTML = '';
+      box.appendChild(remoteQr);
+    };
+    remoteQr.onerror = function() {
+      box.innerHTML = '';
+      try {
+        new QRCode(box, {
+          text: url,
+          width: 260,
+          height: 260,
+          colorDark: '#000000',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } catch(e) {
+        box.textContent = 'QR failed to load. Use the button above to open the link directly.';
+      }
+    };
+    remoteQr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=' + encodeURIComponent(url);
+  }
+
+  fetch('/api/server-info')
+    .then(function(r) { return r.json(); })
+    .then(function(info) { renderQrImage(info.register_url || (window.location.origin + '/register')); })
+    .catch(function() { renderQrImage(window.location.origin + '/register'); });
+
+  function downloadQR() {
+    var img = box.querySelector('img');
+    if (!img) { alert('QR not ready yet.'); return; }
+    var a = document.createElement('a');
+    a.href = img.src;
+    a.download = 'shopflow-register-qr.png';
+    a.click();
+  }
+</script>
+</body>
+</html>
